@@ -1,0 +1,6 @@
+# Deliver independent PRs in parallel
+
+1. Give each PR one user outcome and a base revision. Identify files, interfaces, data fixtures, and device time workers would share. Run independent tasks in parallel when delegation is authorized and available. Use one worktree and branch per PR. Assign a single writer to shared contracts, migrations, and generated files.
+2. For dependent changes, use the repository's established stacked PR workflow if appropriate, or finish them in dependency order. Record the parent PR and expected merge order. Verify each dependent diff against its intended base. Share an emulator or mutable test fixture serially unless separate environments are available.
+3. Each worker returns the actual revision, diff scope, test results, and evidence. One coordinating agent checks the resulting diffs for duplicate or conflicting changes and confirms that tests correspond to each remote head. Send a scoped failure back to the appropriate worktree for repair.
+4. During handoff, track each PR independently. Give the user the ready links they can review now and call out any ordering dependencies. Keep working on the remaining PRs until ready or blocked. A blocked PR with independent siblings can be reported while the siblings continue.

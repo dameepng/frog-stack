@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "frogstack",
+  "version": "0.13.0",
+  "description": "Set up a mobile development workflow, verify critical behavior, and prepare pull requests for human review."
+}

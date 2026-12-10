@@ -6,7 +6,7 @@ Frogstack is a set of four skills for coding agents. Your agent follows the user
 
 Frogstack uses your project's build and test tools. You can use it with native Android and iOS apps, Flutter, React Native, or another mobile stack.
 
-[Quick start](#quick-start) · [Choose a skill](#choose-a-skill) · [Maintain Frogstack](#maintain-frogstack) · [Example verification](#example-verification) · [PR workflow](#pr-workflow)
+[Quick start](#quick-start) · [Install in Codex with symlinks](#install-in-codex-with-symlinks) · [Choose a skill](#choose-a-skill) · [Maintain Frogstack](#maintain-frogstack) · [Example verification](#example-verification) · [PR workflow](#pr-workflow)
 
 ## Quick start
 
@@ -14,7 +14,9 @@ For a device check, have a test build, an emulator, simulator, or physical devic
 
 ### 1. Install the skills
 
-Run these commands **from the root of your mobile project**. They clone Frogstack into a sibling directory and copy the skills into your project.
+To use the same Frogstack checkout across your Codex projects, [install the skills with symlinks](#install-in-codex-with-symlinks).
+
+For a project-local copy, run these commands **from the root of your mobile project**. They clone Frogstack into a sibling directory and copy the skills into your project.
 
 ```sh
 git clone https://github.com/dameepng/frog-stack.git ../frog-stack
@@ -30,7 +32,7 @@ If you already have a checkout, skip the clone and use its path in the copy comm
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | Replace `.agents` with `.claude` in the last two commands, then invoke `/frogstack` |
 | [Grok Build](https://docs.grok.com/build/agents-window/skills) | `.agents/skills/` | Ask the agent to use Frogstack |
 
-The workflow has been tested end to end in Codex. Claude Code and Grok Build support the skill format and still need end-to-end testing with Frogstack. For a personal Codex install, use `~/.agents/skills/`.
+The workflow has been tested end to end in Codex. Claude Code and Grok Build support the skill format and still need end-to-end testing with Frogstack.
 
 ### 2. Run one user journey
 
@@ -39,6 +41,37 @@ Open your mobile project in the agent and try this prompt in Codex.
 > Use $frogstack to set up a repeatable smoke test for the main user journey. Reuse the project's existing tools. Run the check twice from the same starting state and show me the steps, results, and evidence.
 
 Pick a concrete outcome you can check again. For example, change a notification preference, restart the app, and read back the saved value. If the agent can't run the check, it should identify the missing prerequisite and mark the journey **blocked**.
+
+## Install in Codex with symlinks
+
+Keep the checkout in a folder you plan to use for updates. If you already have a checkout, skip the clone and open a terminal in that folder.
+
+```sh
+mkdir -p "$HOME/Documents/Codex"
+git clone https://github.com/dameepng/frog-stack.git "$HOME/Documents/Codex/frog-stack"
+cd "$HOME/Documents/Codex/frog-stack"
+```
+
+From the Frogstack checkout, link all four skills into your personal Codex skills directory. If you already have copies of these skills in `~/.agents/skills/`, move those copies aside before running the commands.
+
+```sh
+frogstack_dir="$(pwd -P)"
+mkdir -p "$HOME/.agents/skills"
+
+for skill in frogstack mobile-formal-verification mobile-pr-delivery mobile-runtime-verification; do
+  ln -s "$frogstack_dir/skills/$skill" "$HOME/.agents/skills/"
+done
+```
+
+### Update the linked skills
+
+Run this from the same Frogstack checkout.
+
+```sh
+git pull --ff-only
+```
+
+The symlinks point to the files in your checkout, so both a pull and a local edit update what Codex reads. Recreate the symlinks if you move the checkout. If the skills or an update don't appear, restart Codex. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ## Choose a skill
 
@@ -53,7 +86,7 @@ Pick a concrete outcome you can check again. For example, change a notification 
 
 Edit the skills in [`skills/`](skills/). Each skill starts at `SKILL.md` and keeps its supporting guides in `references/` and reusable templates or examples in `assets/`. The root [`plugin.json`](plugin.json) holds the package version and metadata.
 
-From the Frogstack checkout, run `git pull --ff-only` before editing. After reviewing and committing your changes, run `git push` to publish them. Refresh any project-local copy with the copy step in [Quick start](#quick-start).
+From the Frogstack checkout, run `git pull --ff-only` before editing. After reviewing and committing your changes, run `git push` to publish them. If you installed by copying into a mobile project, repeat the [copy step](#quick-start) to refresh that project.
 
 If you keep old package ZIPs or validation snapshots in this checkout, put them in `archive/`. Git ignores that folder.
 

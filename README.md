@@ -6,11 +6,11 @@ Frogstack is a set of four skills for coding agents. Your agent follows the user
 
 Frogstack uses your project's build and test tools. You can use it with native Android and iOS apps, Flutter, React Native, or another mobile stack.
 
-[Quick start](#quick-start) · [Choose a skill](#choose-a-skill) · [Example verification](#example-verification) · [PR workflow](#pr-workflow)
+[Quick start](#quick-start) · [Choose a skill](#choose-a-skill) · [Maintain Frogstack](#maintain-frogstack) · [Example verification](#example-verification) · [PR workflow](#pr-workflow)
 
 ## Quick start
 
-You'll need access to this private repository. For a device check, have a test build, an emulator, simulator, or physical device, and test data you can reset.
+For a device check, have a test build, an emulator, simulator, or physical device, and test data you can reset.
 
 ### 1. Install the skills
 
@@ -48,6 +48,14 @@ Pick a concrete outcome you can check again. For example, change a notification 
 | Verify a change on a device | [`$mobile-runtime-verification`](skills/mobile-runtime-verification/SKILL.md) | Steps, device details, observed results, and evidence for each tested path |
 | Check a critical rule | [`$mobile-formal-verification`](skills/mobile-formal-verification/SKILL.md) | A model check or proof with explicit assumptions and limits |
 | Prepare a PR for human review | [`$mobile-pr-delivery`](skills/mobile-pr-delivery/SKILL.md) | A focused diff, checks for the final revision, and remaining review items |
+
+## Maintain Frogstack
+
+Edit the skills in [`skills/`](skills/). Each skill starts at `SKILL.md` and keeps its supporting guides in `references/` and reusable templates or examples in `assets/`. The root [`plugin.json`](plugin.json) holds the package version and metadata.
+
+From the Frogstack checkout, run `git pull --ff-only` before editing. After reviewing and committing your changes, run `git push` to publish them. Refresh any project-local copy with the copy step in [Quick start](#quick-start).
+
+If you keep old package ZIPs or validation snapshots in this checkout, put them in `archive/`. Git ignores that folder.
 
 ## Example verification
 

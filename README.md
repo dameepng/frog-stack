@@ -44,6 +44,8 @@ Pick a concrete outcome you can check again. For example, change a notification 
 
 ## Install in Codex with symlinks
 
+Installing the skills in Codex requires no Swift setup. Swift is used only in the optional [iOS UI test template](skills/mobile-runtime-verification/assets/ios/SeededUIExplorationTests.swift).
+
 Keep the checkout in a folder you plan to use for updates. If you already have a checkout, skip the clone and open a terminal in that folder.
 
 ```sh
